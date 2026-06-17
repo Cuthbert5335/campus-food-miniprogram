@@ -1,0 +1,83 @@
+<view class="container home-page">
+  <view class="hero card">
+    <view class="hero-title">校园菜品广场</view>
+    <view class="hero-desc">发现校园美食，分享你的真实评价</view>
+    <view class="search-entry" bindtap="goSearch">
+      <text class="search-placeholder">搜菜品 / 食堂 / 档口</text>
+    </view>
+  </view>
+
+  <view wx:if="{{hotList.length}}" class="section">
+    <view class="section-header">
+      <view class="section-title">热门推荐</view>
+    </view>
+    <scroll-view class="hot-scroll" scroll-x>
+      <block wx:for="{{hotList}}" wx:key="id">
+        <view class="hot-card" bindtap="goDetail" data-id="{{item.id}}">
+          <image class="hot-image" src="{{item.images[0]}}" mode="aspectFill" />
+          <view class="hot-info">
+            <view class="hot-name">{{item.name}}</view>
+            <view class="hot-meta">👍 {{item.likes || 0}}</view>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">快捷入口</view>
+      <view class="section-more muted" bindtap="resetDishList">查看全部</view>
+    </view>
+    <view class="filter-row">
+      <block wx:for="{{quickFilters}}" wx:key="*this">
+        <view class="filter-chip {{activeFilter === item ? 'active' : ''}}" bindtap="onQuickFilterTap" data-keyword="{{item}}">{{item}}</view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">最新菜品</view>
+      <view class="section-more muted">共 {{dishList.length}} 条</view>
+    </view>
+
+    <view wx:if="{{activeFilter}}" class="filter-tip">当前筛选：{{activeFilter}} · 再次点击同标签可取消</view>
+
+    <view wx:if="{{!dishList.length}}" class="empty card">
+      <view class="empty-title">没有找到相关菜品</view>
+      <view class="muted">试试换个关键词，或点"查看全部"看所有内容</view>
+    </view>
+
+    <view wx:else class="dish-list">
+      <block wx:for="{{dishList}}" wx:key="id">
+        <view class="dish-card card" bindtap="goDetail" data-id="{{item.id}}">
+          <view class="image-wrap">
+            <image class="dish-image" src="{{item.images[0]}}" mode="aspectFill" />
+            <view class="fav-badge {{item.isFavorited ? 'active' : ''}}" catchtap="onToggleFav" data-id="{{item.id}}">{{item.isFavorited ? '♥' : '♡'}}</view>
+          </view>
+          <view class="dish-content">
+            <view class="dish-header">
+              <view class="dish-name">{{item.name}}</view>
+              <view class="dish-price">¥{{item.price}}</view>
+            </view>
+            <view class="dish-meta">{{item.canteen}} · {{item.stall}}</view>
+            <view class="dish-desc">{{item.desc}}</view>
+            <view class="tag-row">
+              <block wx:for="{{item.tags}}" wx:key="*this">
+                <text class="tag">{{item}}</text>
+              </block>
+            </view>
+            <view class="dish-footer">
+              <text class="muted">{{item.createdAt}}</text>
+              <view class="like-btn {{item.isLiked ? 'active' : ''}}" catchtap="onToggleLike" data-id="{{item.id}}">
+                <text>{{item.isLiked ? '👍' : '👍'}}</text>
+                <text>{{item.likes || 0}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

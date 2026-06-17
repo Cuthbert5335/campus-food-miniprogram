@@ -1,0 +1,94 @@
+<view wx:if="{{detail}}" class="detail-page">
+  <swiper class="detail-swiper" indicator-dots autoplay>
+    <block wx:for="{{detail.images}}" wx:key="*this">
+      <swiper-item>
+        <image class="swiper-image" src="{{item}}" mode="aspectFill" />
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <view class="container">
+    <view class="card section-card">
+      <view class="detail-header">
+        <view>
+          <view class="detail-name">{{detail.name}}</view>
+          <view class="detail-meta">{{detail.canteen}} · {{detail.stall}}</view>
+        </view>
+        <view class="detail-price">¥{{detail.price}}</view>
+      </view>
+      <view class="tag-row">
+        <block wx:for="{{detail.tags}}" wx:key="*this">
+          <text class="tag">{{item}}</text>
+        </block>
+      </view>
+      <view class="fav-row">
+        <text class="fav-text {{favorited ? 'active' : ''}}" bindtap="onToggleFav">{{favorited ? '♥ 已收藏' : '♡ 收藏'}}</text>
+        <text class="fav-text like-text {{liked ? 'active' : ''}}" bindtap="onToggleLike">👍 {{likes}}</text>
+      </view>
+      <view class="detail-desc">{{detail.desc}}</view>
+      <view class="muted time-text">发布时间：{{detail.createdAt}}</view>
+    </view>
+
+    <view class="card section-card">
+      <view class="section-title">评论 / 留言</view>
+      <block wx:if="{{detail.comments.length}}">
+        <block wx:for="{{detail.comments}}" wx:key="id" wx:for-item="comment">
+          <view class="comment-row">
+            <view class="comment-user">{{comment.user.nickName}}</view>
+            <view class="comment-content">{{comment.content}}</view>
+            <view wx:if="{{comment.images && comment.images.length}}" class="comment-images">
+              <block wx:for="{{comment.images}}" wx:key="*this">
+                <image class="comment-image" src="{{item}}" mode="aspectFill" />
+              </block>
+            </view>
+            <view class="comment-meta">
+              <text class="muted">{{comment.time}}</text>
+              <text class="reply-link" bindtap="onReplyTap" data-comment-id="{{comment.id}}" data-comment-user="{{comment.user.nickName}}">回复</text>
+              <text wx:if="{{myUserId && comment.user.id === myUserId}}" class="reply-link delete-link" bindtap="onDeleteComment" data-comment-id="{{comment.id}}">删除</text>
+            </view>
+
+            <!-- 回复列表 -->
+            <view wx:if="{{comment.replies && comment.replies.length}}" class="reply-list">
+              <block wx:for="{{comment.replies}}" wx:key="*this" wx:for-item="reply">
+                <view class="reply-row">
+                  <view class="reply-user">{{reply.userName}}</view>
+                  <text class="reply-content">{{reply.content}}</text>
+                  <view class="reply-meta">
+                    <text class="muted">{{reply.createdAt}}</text>
+                    <text wx:if="{{myUserId && reply.userId === myUserId}}" class="reply-link delete-link" bindtap="onDeleteReply" data-comment-id="{{comment.id}}" data-reply-index="{{index}}">删除</text>
+                  </view>
+                </view>
+              </block>
+            </view>
+
+            <!-- 内嵌回复框 -->
+            <view wx:if="{{replyTarget === comment.id}}" class="reply-box">
+              <textarea class="reply-input" placeholder="回复 {{replyTargetUser}}…" value="{{replyText}}" bindinput="onReplyInput" auto-height />
+              <view class="reply-actions">
+                <text class="reply-link" bindtap="onReplyTap" data-comment-id="{{comment.id}}">取消</text>
+                <button class="reply-send-btn" bindtap="submitReply">发送</button>
+              </view>
+            </view>
+
+          </view>
+        </block>
+      </block>
+      <view wx:else class="muted">还没有评论，来抢第一个评价吧</view>
+
+    </view>
+
+    <view class="card section-card">
+      <view class="section-title">发布评价</view>
+      <textarea class="comment-input" placeholder="说说这道菜值不值得试" value="{{commentText}}" bindinput="onCommentInput" />
+      <view wx:if="{{pendingImages.length}}" class="gallery-list pending-list">
+        <block wx:for="{{pendingImages}}" wx:key="*this">
+          <image class="gallery-image" src="{{item}}" mode="aspectFill" />
+        </block>
+      </view>
+      <view class="action-row">
+        <button class="ghost-btn" bindtap="chooseImage">上传图片</button>
+        <button class="primary-btn action-btn" bindtap="submitComment">提交评论</button>
+      </view>
+    </view>
+  </view>
+</view>

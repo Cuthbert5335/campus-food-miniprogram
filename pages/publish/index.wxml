@@ -1,0 +1,48 @@
+<view class="container publish-page">
+  <view class="card form-card">
+    <view class="section-title">发布菜品内容</view>
+    <view class="muted intro">这一版先把提交流程和表单结构搭出来</view>
+
+    <view class="field">
+      <view class="label">菜品名称</view>
+      <input class="input" placeholder="例如：番茄鸡腿饭" data-field="name" bindinput="onInput" value="{{form.name}}" />
+    </view>
+
+    <view class="field">
+      <view class="label">食堂名称</view>
+      <input class="input" placeholder="例如：一食堂" data-field="canteen" bindinput="onInput" value="{{form.canteen}}" />
+    </view>
+
+    <view class="field">
+      <view class="label">档口名称</view>
+      <input class="input" placeholder="例如：家常盖饭" data-field="stall" bindinput="onInput" value="{{form.stall}}" />
+    </view>
+
+    <view class="field">
+      <view class="label">价格</view>
+      <input class="input" type="digit" placeholder="例如：16" data-field="price" bindinput="onInput" value="{{form.price}}" />
+    </view>
+
+    <view class="field">
+      <view class="label">标签</view>
+      <input class="input" placeholder="多个标签用空格隔开" data-field="tags" bindinput="onInput" value="{{form.tags}}" />
+    </view>
+
+    <view class="field">
+      <view class="label">简短介绍</view>
+      <textarea class="textarea" placeholder="说一下口味、分量、推荐理由" data-field="intro" bindinput="onInput" value="{{form.intro}}" />
+    </view>
+
+    <view class="field">
+      <view class="label">上传图片</view>
+      <button class="upload-btn" bindtap="chooseImage">选择图片</button>
+      <view class="image-list" wx:if="{{imageList.length}}">
+        <block wx:for="{{imageList}}" wx:key="*this">
+          <image class="preview-image" src="{{item}}" mode="aspectFill" />
+        </block>
+      </view>
+    </view>
+
+    <button class="primary-btn submit-btn" bindtap="submitForm">提交内容</button>
+  </view>
+</view>

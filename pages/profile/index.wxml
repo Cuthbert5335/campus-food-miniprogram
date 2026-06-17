@@ -1,0 +1,60 @@
+<view class="container profile-page">
+  <view class="card user-card">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+    <view class="user-info">
+      <view class="nickname">{{userInfo.nickName}}</view>
+      <view class="muted">{{hasLogin ? '已登录，可评论和上传图片' : '未登录，仅可浏览内容'}}</view>
+    </view>
+    <button wx:if="{{!hasLogin}}" class="login-btn" bindtap="handleLogin">立即登录</button>
+    <button wx:else class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+
+  <view class="card section-card">
+    <view class="section-title">我的收藏</view>
+    <block wx:if="{{myFavorites.length}}">
+      <block wx:for="{{myFavorites}}" wx:key="id">
+        <view class="list-item fav-item" bindtap="goDetail" data-id="{{item.id}}">
+          <image class="fav-thumb" src="{{item.image}}" mode="aspectFill" />
+          <view class="fav-info">
+            <view>{{item.name}}</view>
+            <view class="muted">{{item.canteen}} · {{item.stall}}</view>
+          </view>
+          <view class="fav-arrow">›</view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="muted">还没有收藏，去首页逛逛吧</view>
+  </view>
+
+  <view class="card section-card">
+    <view class="section-title">我的发布</view>
+    <block wx:if="{{myPosts.length}}">
+      <block wx:for="{{myPosts}}" wx:key="id">
+        <view class="list-item">
+          <view>{{item.title}}</view>
+          <view class="muted">{{item.status}}</view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="muted">你还没有发布过内容</view>
+  </view>
+
+  <view class="card section-card">
+    <view class="section-title">我的评论</view>
+    <block wx:if="{{myComments.length}}">
+      <block wx:for="{{myComments}}" wx:key="id">
+        <view class="comment-item">
+          <view class="comment-text">{{item.content}}</view>
+          <view class="muted">{{item.time}}</view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="muted">你还没有发表过评论</view>
+  </view>
+
+  <view class="card section-card">
+    <view class="section-title">关于项目</view>
+    <view class="muted">这是一个以校园菜品信息展示、搜索、评价、晒图为核心的练手项目。</view>
+  </view>
+
+</view>

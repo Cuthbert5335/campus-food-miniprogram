@@ -1,0 +1,79 @@
+<view class="container search-page">
+  <view class="search-bar card">
+    <input
+      class="search-input"
+      placeholder="搜索菜品 / 食堂 / 档口"
+      confirm-type="search"
+      value="{{keyword}}"
+      bindinput="onKeywordInput"
+      bindconfirm="doSearch"
+    />
+    <view class="search-actions">
+      <button class="mini-btn" bindtap="clearKeyword">清空</button>
+      <button class="mini-btn active" bindtap="doSearch">搜索</button>
+    </view>
+  </view>
+
+  <view wx:if="{{historyList.length}}" class="section card">
+    <view class="section-header">
+      <view class="section-title">搜索历史</view>
+      <view class="section-more muted" bindtap="clearHistory">清空</view>
+    </view>
+    <view class="tag-row">
+      <block wx:for="{{historyList}}" wx:key="*this">
+        <text class="tag" data-keyword="{{item}}" bindtap="doSearch">{{item}}</text>
+      </block>
+    </view>
+  </view>
+
+  <view class="section card">
+    <view class="section-title">热门搜索</view>
+    <view class="tag-row">
+      <block wx:for="{{hotList}}" wx:key="*this">
+        <text class="tag hot-tag" data-keyword="{{item}}" bindtap="doSearch">{{item}}</text>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">搜索结果</view>
+      <view class="muted">{{resultList.length}} 条</view>
+    </view>
+
+    <view wx:if="{{resultList.length}}" class="result-list">
+      <block wx:for="{{resultList}}" wx:key="id">
+        <view class="result-card card" bindtap="goDetail" data-id="{{item.id}}">
+          <view class="fav-badge {{item.isFavorited ? 'active' : ''}}" catchtap="onToggleFav" data-id="{{item.id}}">{{item.isFavorited ? '♥' : '♡'}}</view>
+          <image class="result-image" src="{{item.images[0]}}" mode="aspectFill" />
+          <view class="result-content">
+            <view class="result-header">
+              <view class="result-name">{{item.name}}</view>
+              <view class="result-price">¥{{item.price}}</view>
+            </view>
+            <view class="result-meta">{{item.canteen}} · {{item.stall}}</view>
+            <view class="result-summary">{{item.desc}}</view>
+            <view class="tag-row">
+              <block wx:for="{{item.tags}}" wx:key="*this">
+                <text class="tag">{{item}}</text>
+              </block>
+            </view>
+            <view class="like-btn {{item.isLiked ? 'active' : ''}}" catchtap="onToggleLike" data-id="{{item.id}}">
+              <text>👍</text>
+              <text>{{item.likes || 0}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:elif="{{hasSearched}}" class="empty card">
+      <view class="empty-title">没有找到相关结果</view>
+      <view class="muted">试试换个关键词再搜</view>
+    </view>
+    <view wx:else class="empty card">
+      <view class="empty-title">输入关键词开始搜索</view>
+      <view class="muted">可按菜品名、食堂名、档口名搜索</view>
+    </view>
+  </view>
+</view>
